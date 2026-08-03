@@ -316,3 +316,4 @@ try:
     from .local_settings import *
 except ImportError:
     pass
+SPATIALITE_LIBRARY_PATH = 'mod_spatialite.so'
