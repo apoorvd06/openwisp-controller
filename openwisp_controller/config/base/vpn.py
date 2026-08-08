@@ -873,6 +873,7 @@ class AbstractVpnClient(models.Model):
         return unique_checks, date_checks
 
     def clean(self):
+        """Prevent modification of VpnClient instances after initial creation."""
         super().clean()
         self._check_immutable_fields()
 
