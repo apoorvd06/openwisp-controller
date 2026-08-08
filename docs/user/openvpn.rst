@@ -212,6 +212,12 @@ After saving the template, you can tweak the VPN Client configuration,
 which is automatically generated to be compatible with the server
 configuration.
 
+.. note::
+
+   VPN client instances are immutable after creation. If you need to modify
+   an existing VPN client, delete the existing instance and create a new
+   one with the updated configuration.
+
 Finally you can add the new template to your devices.
 
 .. tip::

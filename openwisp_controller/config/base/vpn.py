@@ -956,6 +956,11 @@ class AbstractVpnClient(models.Model):
             unique_checks.append((self.__class__, ("vpn", "vni")))
         return unique_checks, date_checks
 
+    def clean(self):
+        """Prevent modification of VpnClient instances after initial creation."""
+        super().clean()
+        self._check_immutable_fields()
+
     def save(self, *args, **kwargs):
         """Performs automatic provisioning if ``auto_cert`` is True."""
         if self.auto_cert:
